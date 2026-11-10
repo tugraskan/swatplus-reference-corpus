@@ -1,0 +1,13 @@
+{
+  "cached_ocr_rows": 107,
+  "manifest_rows": 281,
+  "original_equations_on_error_rows": 253,
+  "overlap_rows": 0,
+  "policy": "equation-recovery-v5-gpu-ocr",
+  "reason_counts": {
+    "extract_failed": 107,
+    "ocr_failed": 174
+  },
+  "source_dir": "C:\\Users\\taci.ugraskan\\source\\repos\\swatplus-reference-corpus-main\\swatplus-reference-corpus-main\\reports\\equation_collection",
+  "source_extract_sha256": "909dcdbe10fbf3040641cab6e55faa33e6373f07ccf3173373dc210e5dde5e8b"
+}

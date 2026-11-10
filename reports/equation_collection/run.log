@@ -1,0 +1,92 @@
+[10:57:59] sample ...
+[10:58:13] ids to 200: 155 completed papers
+[10:58:26] ids to 400: 312 completed papers
+[10:58:39] ids to 600: 464 completed papers
+[10:58:53] ids to 800: 649 completed papers
+[10:59:06] ids to 1000: 840 completed papers
+[10:59:19] ids to 1200: 1031 completed papers
+[10:59:35] ids to 1400: 1220 completed papers
+[10:59:53] ids to 1600: 1410 completed papers
+[11:00:12] ids to 1800: 1604 completed papers
+[11:00:31] ids to 2000: 1794 completed papers
+[11:00:50] ids to 2200: 1985 completed papers
+[11:01:12] ids to 2400: 2173 completed papers
+[11:01:33] ids to 2600: 2367 completed papers
+[11:01:55] ids to 2800: 2563 completed papers
+[11:02:22] ids to 3000: 2755 completed papers
+[11:02:50] ids to 3200: 2948 completed papers
+[11:03:27] ids to 3400: 3142 completed papers
+[11:03:56] ids to 3600: 3334 completed papers
+[11:04:33] ids to 3800: 3528 completed papers
+[11:05:09] ids to 4000: 3722 completed papers
+[11:05:42] ids to 4200: 3912 completed papers
+[11:06:22] ids to 4400: 4103 completed papers
+[11:07:08] ids to 4600: 4290 completed papers
+[11:07:47] ids to 4800: 4478 completed papers
+[11:08:22] ids to 5000: 4676 completed papers
+[11:09:02] ids to 5200: 4872 completed papers
+[11:09:39] ids to 5400: 5064 completed papers
+[11:10:12] ids to 5600: 5255 completed papers
+[11:10:45] ids to 5800: 5446 completed papers
+[11:11:15] ids to 6000: 5642 completed papers
+[11:11:44] ids to 6200: 5835 completed papers
+[11:12:17] ids to 6400: 6031 completed papers
+[11:12:45] ids to 6600: 6222 completed papers
+[11:13:13] ids to 6800: 6416 completed papers
+[11:13:43] ids to 7000: 6613 completed papers
+[11:14:13] ids to 7200: 6804 completed papers
+[11:14:41] ids to 7400: 6994 completed papers
+[11:15:08] ids to 7600: 7188 completed papers
+[11:15:36] ids to 7800: 7379 completed papers
+[11:16:04] ids to 8000: 7571 completed papers
+[11:16:33] ids to 8200: 7767 completed papers
+[11:17:00] ids to 8400: 7958 completed papers
+[11:17:26] ids to 8600: 8148 completed papers
+[11:17:57] ids to 8800: 8340 completed papers
+[11:18:40] ids to 9000: 8529 completed papers
+[11:18:57] ids to 9200: 8719 completed papers
+[11:19:09] ids to 9400: 8897 completed papers
+[11:19:24] ids to 9600: 9088 completed papers
+[11:19:49] ids to 9800: 9273 completed papers
+[11:20:15] ids to 10000: 9468 completed papers
+[11:20:40] ids to 10200: 9661 completed papers
+[11:21:08] ids to 10400: 9847 completed papers
+[11:21:39] ids to 10600: 10027 completed papers
+[11:22:10] ids to 10800: 10215 completed papers
+[11:22:39] ids to 11000: 10408 completed papers
+[11:23:12] ids to 11200: 10600 completed papers
+[11:23:44] ids to 11400: 10791 completed papers
+[11:24:14] ids to 11600: 10972 completed papers
+[11:24:50] ids to 11800: 11161 completed papers
+[11:25:17] ids to 12000: 11352 completed papers
+[11:25:41] ids to 12200: 11540 completed papers
+[11:26:18] ids to 12400: 11734 completed papers
+[11:27:03] ids to 12600: 11926 completed papers
+[11:27:38] ids to 12800: 12117 completed papers
+[11:28:07] ids to 13000: 12309 completed papers
+[11:28:36] ids to 13200: 12500 completed papers
+[11:29:06] ids to 13400: 12694 completed papers
+[11:29:45] ids to 13600: 12878 completed papers
+[11:30:12] ids to 13800: 13067 completed papers
+[11:30:37] ids to 14000: 13258 completed papers
+[11:30:50] ids to 14200: 13374 completed papers
+[11:30:51] ids to 14400: 13374 completed papers
+[11:30:51] ids to 14600: 13374 completed papers
+[11:30:52] ids to 14800: 13374 completed papers
+[11:30:52] sample done in 1973s {'papers': 13374}
+[11:30:52] pages ...
+[11:42:49] pages done in 717s {'pages': 201672}
+[11:42:49] detect ...
+[11:49:38] detect done in 410s {'flagged': 34090, 'probes': 40}
+[11:49:39] extract ...
+[18:06:00] waiting for Chandra OCR (HTTP 503); retrying in 10s
+[01:41:56] waiting for Chandra OCR (HTTP 503); retrying in 10s
+[02:24:21] waiting for Chandra OCR (HTTP 503); retrying in 10s
+[04:58:17] waiting for Chandra OCR (HTTP 503); retrying in 10s
+[09:46:51] waiting for Chandra OCR (HTTP 503); retrying in 10s
+[20:06:01] extract done in 202583s {'pages_sent': 34130, 'chandra_ocr': 33916, 'gemma_extract': 34130, 'ocr_failed': 174}
+[20:06:05] dedupe ...
+[20:17:50] dedupe done in 705s {'equations': 82304, 'exact_merges': 12651, 'candidate_pairs': 63312, 'auto_merged_pairs': 9079, 'pairs_judged': 0, 'pairs_not_judged_over_cap': 47744, 'verdicts': {}, 'judge_seconds': 3.2, 'clusters': 67545}
+[20:17:54] report ...
+[20:24:28] report done in 395s {}
+wrote reports\equation_collection\summary.md

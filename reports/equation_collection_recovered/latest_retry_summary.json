@@ -1,0 +1,8 @@
+{
+  "attempts_file": "C:\\Users\\taci.ugraskan\\.codex\\worktrees\\f4ce\\swatplus-reference-corpus-main\\reports\\equation_collection_recovered\\recovery_attempts.jsonl",
+  "policy": "equation-recovery-v5-gpu-ocr",
+  "scheduled": 47,
+  "status_counts": {
+    "recovered": 47
+  }
+}

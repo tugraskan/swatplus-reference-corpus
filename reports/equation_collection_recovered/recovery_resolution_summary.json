@@ -1,0 +1,17 @@
+{
+  "derived_equation_occurrences": 83027,
+  "derived_page_rows": 34130,
+  "duplicate_attempt_rows": 10,
+  "manifest_pages": 281,
+  "policies": [
+    "equation-recovery-v4",
+    "equation-recovery-v5-gpu-ocr"
+  ],
+  "qa_issue_rows": 15,
+  "qa_pages": 4,
+  "recovered_page_equations": 977,
+  "recovered_pages": 281,
+  "source_extract_sha256": "909dcdbe10fbf3040641cab6e55faa33e6373f07ccf3173373dc210e5dde5e8b",
+  "source_page_rows": 34130,
+  "unresolved_pages": 0
+}

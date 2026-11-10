@@ -1,0 +1,15 @@
+{"equation_index": 0, "issue": "invalid_variable_item", "manifest_id": "2005:p6", "value": "symbol: E", "variable_index": 1}
+{"equation_index": 0, "issue": "invalid_variable_item", "manifest_id": "2005:p6", "value": "meaning: erosion constant", "variable_index": 2}
+{"equation_index": 0, "issue": "invalid_variable_item", "manifest_id": "2005:p6", "value": "units: kg m^{-2} s^{-1}", "variable_index": 3}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "2005:p6", "value": "symbol: C", "variable_index": 1}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "2005:p6", "value": "meaning: suspended particulate property", "variable_index": 2}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "2005:p6", "value": "units: kg m^{-3}", "variable_index": 3}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "3059:p6", "value": "\\bar{T}_s^L", "variable_index": 2}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "3059:p6", "value": "meaning_of_variable_is_not_provided_in_text", "variable_index": 3}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "3059:p6", "value": "units_not_provided_in_text", "variable_index": 4}
+{"equation_index": 4, "issue": "invalid_variable_item", "manifest_id": "5397:p2", "value": "\\sigma_*", "variable_index": 3}
+{"equation_index": 4, "issue": "invalid_variable_item", "manifest_id": "5397:p2", "value": "meaning_text_is_missing_from_page", "variable_index": 4}
+{"equation_index": 4, "issue": "invalid_variable_item", "manifest_id": "5397:p2", "value": "units_is_missing_from_page", "variable_index": 5}
+{"equation_index": 1, "issue": "nonstandard_kind", "manifest_id": "10420:p7", "value": null}
+{"equation_index": 1, "issue": "invalid_variable_item", "manifest_id": "10420:p7", "value": ", ", "variable_index": 6}
+{"equation_index": 2, "issue": "invalid_equation_item", "manifest_id": "10420:p7", "value": ", "}

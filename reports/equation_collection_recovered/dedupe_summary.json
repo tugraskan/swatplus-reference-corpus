@@ -1,0 +1,13 @@
+{
+  "auto_merged_pairs": 8239,
+  "candidate_pairs": 57142,
+  "clusters": 68353,
+  "collect_only": true,
+  "embed_model": "nemotron-embed-bf16",
+  "equations": 83027,
+  "exact_merges": 12800,
+  "judge_seconds": 1.1,
+  "pairs_judged": 0,
+  "pairs_not_judged_over_cap": 42240,
+  "verdicts": {}
+}

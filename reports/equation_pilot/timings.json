@@ -1,0 +1,72 @@
+{
+ "sample": {
+  "seconds": 13.3,
+  "papers": 100
+ },
+ "pages": {
+  "seconds": 4.2,
+  "pages": 1522
+ },
+ "detect": {
+  "seconds": 3.3,
+  "flagged": 242,
+  "probes": 40
+ },
+ "extract": {
+  "seconds": 1472.6,
+  "pages_sent": 282,
+  "chandra_ocr": 242,
+  "gemma_extract": 282
+ },
+ "dedupe": {
+  "seconds": 25.5,
+  "equations": 628,
+  "exact_merges": 9,
+  "candidate_pairs": 61,
+  "auto_merged_pairs": 2,
+  "pairs_judged": 55,
+  "pairs_not_judged_over_cap": 0,
+  "verdicts": {
+   "same": 37,
+   "different": 8,
+   "variant": 10
+  },
+  "judge_seconds": 22.3,
+  "clusters": 595
+ },
+ "compare": {
+  "seconds": 3845.1,
+  "clusters": 595,
+  "labels": {
+   "variant": 53,
+   "have": 30,
+   "new": 211,
+   "statistic": 85,
+   "method": 75,
+   "check": 3,
+   "not_model_relevant": 93,
+   "unit_conversion": 4,
+   "empirical_fit": 34,
+   "unclear": 4,
+   "in_code_not_docs": 3
+  },
+  "numeric_results": {
+   "not_comparable": 444,
+   "identical": 28,
+   "proportional": 3,
+   "different": 38
+  },
+  "relabelled_by_numeric": {
+   "have->variant": 3,
+   "have->check": 3,
+   "new->in_code_not_docs": 3,
+   "variant->have": 1
+  },
+  "numeric_seconds": 2601.7,
+  "code_checks": 150,
+  "references": 993
+ },
+ "report": {
+  "seconds": 0.1
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "sample": {
+  "seconds": 1973.5,
+  "papers": 13374
+ },
+ "pages": {
+  "seconds": 716.5,
+  "pages": 201672
+ },
+ "detect": {
+  "seconds": 409.5,
+  "flagged": 34090,
+  "probes": 40
+ },
+ "extract": {
+  "seconds": 202582.6,
+  "pages_sent": 34130,
+  "chandra_ocr": 33916,
+  "gemma_extract": 34130,
+  "ocr_failed": 174
+ },
+ "dedupe": {
+  "seconds": 705.3,
+  "equations": 82304,
+  "exact_merges": 12651,
+  "candidate_pairs": 63312,
+  "auto_merged_pairs": 9079,
+  "pairs_judged": 0,
+  "pairs_not_judged_over_cap": 47744,
+  "verdicts": {},
+  "judge_seconds": 3.2,
+  "clusters": 67545
+ },
+ "report": {
+  "seconds": 394.9
+ }
+}

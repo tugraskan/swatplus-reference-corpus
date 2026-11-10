@@ -1,0 +1,144 @@
+[16:45:55] 23 cards already described; describing 3543
+[16:47:05] 50/3543 (42.6/min, 0 failed)
+[16:48:11] 100/3543 (44.0/min, 0 failed)
+[16:49:22] 150/3543 (43.3/min, 0 failed)
+[16:50:42] 200/3543 (41.8/min, 0 failed)
+[16:51:54] 250/3543 (41.8/min, 0 failed)
+[16:53:01] 300/3543 (42.2/min, 0 failed)
+[16:54:29] 350/3543 (40.8/min, 0 failed)
+[16:55:42] 400/3543 (40.9/min, 0 failed)
+[16:57:25] 450/3543 (39.1/min, 0 failed)
+[16:58:28] 500/3543 (39.8/min, 0 failed)
+[16:59:30] 550/3543 (40.5/min, 0 failed)
+[17:00:58] 600/3543 (39.9/min, 0 failed)
+[17:02:23] 650/3543 (39.5/min, 0 failed)
+[17:04:29] 700/3543 (37.7/min, 0 failed)
+[17:05:33] 750/3543 (38.2/min, 0 failed)
+[17:06:33] 800/3543 (38.8/min, 0 failed)
+[17:07:36] 850/3543 (39.2/min, 0 failed)
+[17:08:58] 900/3543 (39.0/min, 0 failed)
+[17:10:07] 950/3543 (39.3/min, 0 failed)
+[17:11:13] 1000/3543 (39.5/min, 0 failed)
+[17:12:49] 1050/3543 (39.0/min, 0 failed)
+[17:14:17] 1100/3543 (38.8/min, 0 failed)
+[17:15:44] 1150/3543 (38.6/min, 0 failed)
+[17:17:02] 1200/3543 (38.6/min, 0 failed)
+[17:18:23] 1250/3543 (38.5/min, 0 failed)
+[17:19:44] 1300/3543 (38.4/min, 0 failed)
+[17:21:07] 1350/3543 (38.3/min, 0 failed)
+[17:22:50] 1400/3543 (37.9/min, 0 failed)
+[17:24:10] 1450/3543 (37.9/min, 0 failed)
+[17:25:20] 1500/3543 (38.0/min, 0 failed)
+[17:26:46] 1550/3543 (37.9/min, 0 failed)
+[17:28:10] 1600/3543 (37.9/min, 0 failed)
+[17:29:15] 1650/3543 (38.1/min, 0 failed)
+[17:30:19] 1700/3543 (38.3/min, 0 failed)
+[17:31:20] 1750/3543 (38.5/min, 0 failed)
+[17:32:24] 1800/3543 (38.7/min, 0 failed)
+[17:33:27] 1850/3543 (38.9/min, 0 failed)
+[17:34:26] 1900/3543 (39.2/min, 0 failed)
+[17:35:31] 1950/3543 (39.3/min, 0 failed)
+[17:37:11] 2000/3543 (39.0/min, 0 failed)
+[17:38:49] 2050/3543 (38.7/min, 0 failed)
+[17:40:35] 2100/3543 (38.4/min, 0 failed)
+[17:42:14] 2150/3543 (38.2/min, 0 failed)
+[17:43:52] 2200/3543 (38.0/min, 0 failed)
+[17:45:34] 2250/3543 (37.7/min, 0 failed)
+[17:47:01] 2300/3543 (37.6/min, 0 failed)
+[17:48:24] 2350/3543 (37.6/min, 0 failed)
+[17:49:49] 2400/3543 (37.6/min, 0 failed)
+[17:51:16] 2450/3543 (37.5/min, 0 failed)
+[17:52:34] 2500/3543 (37.5/min, 0 failed)
+[17:53:42] 2550/3543 (37.6/min, 0 failed)
+[17:55:03] 2600/3543 (37.6/min, 0 failed)
+[17:56:27] 2650/3543 (37.6/min, 0 failed)
+[17:57:44] 2700/3543 (37.6/min, 0 failed)
+[17:58:53] 2750/3543 (37.7/min, 0 failed)
+[18:00:01] 2800/3543 (37.8/min, 0 failed)
+[18:01:25] 2850/3543 (37.7/min, 0 failed)
+[18:03:01] 2900/3543 (37.6/min, 0 failed)
+[18:04:16] 2950/3543 (37.7/min, 0 failed)
+[18:05:23] 3000/3543 (37.7/min, 0 failed)
+[18:06:47] 3050/3543 (37.7/min, 0 failed)
+[18:08:24] 3100/3543 (37.6/min, 0 failed)
+[18:10:11] 3150/3543 (37.4/min, 0 failed)
+[18:11:18] 3200/3543 (37.5/min, 0 failed)
+[18:12:28] 3250/3543 (37.5/min, 0 failed)
+[18:13:48] 3300/3543 (37.5/min, 0 failed)
+[18:15:06] 3350/3543 (37.6/min, 0 failed)
+[18:16:29] 3400/3543 (37.5/min, 0 failed)
+[18:17:48] 3450/3543 (37.5/min, 0 failed)
+[18:18:58] 3500/3543 (37.6/min, 0 failed)
+[18:20:06] 3543/3543 (37.6/min, 0 failed)
+# Code card descriptions: SWAT+ 62.0.1
+
+- Cards: 3566; described: 3566; no valid reply from either model: 0
+- Described by: gemma4:26b 3566
+- Kind: process_equation 1402, unit_conversion 1254, bookkeeping 888, other 22
+- Confidence: high 3471, medium 83, low 12
+- Replies with a flag (an input left out or added, a kind outside the four): 164
+- LaTeX made for 3564 cards; not made: cannot convert 1, no expression 1
+
+## Published methods the model named (a guess from the form of the code, not checked)
+
+- 4th-order Runge-Kutta: 22
+- Manning's equation: 21
+- SCS curve number: 18
+- QUAL2E: 16
+- Variable Storage Coefficient method: 16
+- USLE: 15
+- SCS Curve Number: 8
+- Darcy's Law: 8
+- Muskingum: 6
+- Hanazaki et al. (2006): 6
+- Foster et al. (1980): 6
+- first-order decay: 5
+- Vadas and White (2010): 5
+- Green & Ampt: 5
+- Penman-Monteith: 4
+- Beer-Lambert Law: 4
+- trapezoidal channel geometry: 4
+- Gapon convention: 3
+- Zhang et al. (carbon decomposition model): 3
+- Variable Storage routing: 3
+- Arrhenius equation: 3
+- Hargreaves: 3
+- MUSLE: 3
+- logistic growth function: 3
+- Manning: 3
+- Muskingum routing method: 3
+- empirical literature-based model for VFS efficiency: 3
+- QUAL2E semi-analytic solution: 3
+- USLE LS-factor equation: 2
+- Manning's hydraulic radius calculation: 2
+- trapezoidal hydraulic radius formula: 2
+- exponential rainfall distribution: 2
+- APEX (modified USLE C-factor calculation): 2
+- Drainmod tile equations 08/2006: 2
+- MUSLE-based deposition capacity: 2
+- first-order kinetics: 2
+- Muskingum routing: 2
+- partially based on sediment transport capacity concept: 2
+- SWRRB (Soil Water Redistribution Model): 2
+- Davies equation (a variation of the Debye-Hückel theory): 1
+- Extended Debye-Hückel equation: 1
+- Davies equation (modified form): 1
+- Triangular distribution inverse transform sampling: 1
+- Lehmer random number generator (prime-modulus generator): 1
+- Lehmer random number generator: 1
+- Quadratic solution for solubility product equilibrium: 1
+- Quadratic solution for solubility equilibrium: 1
+- solubility equilibrium quadratic solution: 1
+- Zhang model: 1
+- Zhang model (carbon turnover): 1
+- Zhang model (carbon decomposition/transformation): 1
+- geometry of a trapezoidal channel: 1
+- Manning's hydraulic radius calculation for a trapezoidal channel: 1
+- Variable Storage Routing: 1
+- Manning's hydraulic radius calculation for expanded channel geometry: 1
+- Stefan and Preudhomme (1993): 1
+- QUAL2E equation III-21: 1
+- QUAL2E equation III-3a: 1
+- QUAL2E equation III-1/III-2: 1
+- first-order decay integration: 1
+
