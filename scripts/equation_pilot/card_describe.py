@@ -229,7 +229,7 @@ Routine purpose, from its header comment: {purpose}
 Source lines (the calculation this card is about is marked >>):
 {excerpt}
 
-The value calculated is `{target}`. Declaration note: {target_note}
+The value calculated is `{target}`. Declaration note: {target_note}{step_note}
 The same calculation with the routine's working values substituted in (Python syntax; array indices dropped;
 `a__b` is the Fortran `a%b`):
     {target} = {expression}
@@ -268,7 +268,10 @@ def build_prompt(card: dict, src: Source, label: str) -> str:
     return PROMPT.format(routine=card["routine"], file=card["file"], label=label,
                          purpose=src.purpose(card["routine"], card["file"]) or "(none)",
                          excerpt=src.excerpt(card), target=card["target_info"]["name"],
-                         target_note=note(card["target_info"]), expression=expr, inputs=inputs)
+                         target_note=note(card["target_info"]), expression=expr, inputs=inputs,
+                         step_note=(f"\nIt is a working value of the routine, used by later lines "
+                                    f"{', '.join(map(str, card['used_by_lines'][:8]))}."
+                                    if card.get("card_type") == "step" else ""))
 
 
 def check(card: dict, ans: dict) -> list[str]:
@@ -326,7 +329,8 @@ def merge(cards: list[dict], label: str) -> dict:
     with (CARDS / f"cards_described_{label}.jsonl").open("w", encoding="utf-8") as f:
         for m in merged:
             f.write(json.dumps(m, ensure_ascii=False) + "\n")
-    cols = ["card_id", "routine", "line", "target", "description", "target_meaning", "target_units", "process",
+    cols = ["card_id", "routine", "line", "card_type", "trigger", "target", "description", "target_meaning",
+            "target_units", "process",
             "kind", "method_guess", "confidence", "latex", "statement", "inputs_described", "described_by",
             "description_flags", "docs_equations_near_line"]
     with (CARDS / f"cards_described_{label}.csv").open("w", newline="", encoding="utf-8") as f:
@@ -334,7 +338,8 @@ def merge(cards: list[dict], label: str) -> dict:
         w.writerow(cols)
         for m in merged:
             td = m["target_described"] if isinstance(m["target_described"], dict) else {}
-            w.writerow([m["card_id"], m["routine"], m["line"], m["target"], m["description"], td.get("meaning"),
+            w.writerow([m["card_id"], m["routine"], m["line"], m.get("card_type"), m.get("trigger"), m["target"],
+                        m["description"], td.get("meaning"),
                         td.get("units"), m["process"], m["kind"], m["method_guess"], m["confidence"], m["latex"],
                         m["statement"],
                         "; ".join(f"{i.get('py')} = {i.get('meaning')}" + (f" [{i['units']}]" if i.get("units") else "")

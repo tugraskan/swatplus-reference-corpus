@@ -1,0 +1,21 @@
+[09:02:52] 6426 card vectors ready
+[09:02:53] 68353 clusters, 39364 model-relevant and readable; trying 30
+# Paper equations vs SWAT+ 62.0.1 code cards: trial3
+
+30 equation clusters (12 found in the most papers, 18 random); candidates: the best 3 cards from each of the 6 closest routines; 160 s.
+
+## Verdicts
+
+- in code: numbers agree: 6
+- not a model equation: 6
+- missing from code: 6
+- spread through the code: 5
+- variant in code: 3
+- in code (judge only): 3
+- part in code: 1
+
+## Each equation
+
+| group | papers | computes | paper LaTeX | verdict | before | card | model eq.? | judge's reason | numbers |
+|---|---|---|---|---|---|---|---|---|---|
+| top | 1034 | key water balance equation | $SW_t = SW_0 + \sum_{i=1}^t (R_{\text{day}} - Q_{\text{surf}} - E_a - w_{\text{seep}} - Q_{\text{lat}} - Q_{\text{gw}})$ | spread through the code | spread through the code |  | yes | The paper's soil‑water balance is realized in SWAT+ by a set of distinct routines (precipitation, surface runoff, evapotranspiration, percolation, lateral subsurface flow, groundwater return), so no s |  |

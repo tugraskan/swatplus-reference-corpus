@@ -1,71 +1,71 @@
 # Code card descriptions: SWAT+ 62.0.1
 
-- Cards: 3566; described: 3566; no valid reply from either model: 0
-- Described by: gemma4:26b 3566
-- Kind: process_equation 1402, unit_conversion 1254, bookkeeping 888, other 22
-- Confidence: high 3471, medium 83, low 12
-- Replies with a flag (an input left out or added, a kind outside the four): 164
-- LaTeX made for 3564 cards; not made: cannot convert 1, no expression 1
+- Cards: 6426; described: 6426; no valid reply from either model: 0
+- Described by: gemma4:26b 6426
+- Kind: process_equation 3003, bookkeeping 2436, unit_conversion 946, other 41
+- Confidence: high 6251, medium 174, low 1
+- Replies with a flag (an input left out or added, a kind outside the four): 308
+- LaTeX made for 6422 cards; not made: no expression 3, cannot convert 1
 
 ## Published methods the model named (a guess from the form of the code, not checked)
 
-- 4th-order Runge-Kutta: 22
-- Manning's equation: 21
-- SCS curve number: 18
-- QUAL2E: 16
-- Variable Storage Coefficient method: 16
-- USLE: 15
-- SCS Curve Number: 8
-- Darcy's Law: 8
-- Muskingum: 6
-- Hanazaki et al. (2006): 6
+- SCS curve number: 45
+- Darcy's Law: 35
+- Penman-Monteith: 29
+- Manning's equation: 24
+- 4th-order Runge-Kutta: 24
+- Vadas and White (2010): 23
+- QUAL2E: 19
+- USLE: 17
+- Variable Storage Coefficient method: 17
+- Green & Ampt: 17
+- SCS Curve Number: 15
+- trapezoidal channel geometry: 11
+- QUAL2E semi-analytic solution: 11
+- MUSLE: 10
+- Gapon convention: 10
+- Hargreaves: 10
+- first-order decay: 8
+- Beer-Lambert Law: 8
+- Hanazaki et al. (2006): 8
+- Muskingum method: 7
+- Muskingum: 7
+- logistic growth function: 7
+- QUAL2E equation III-29: 6
 - Foster et al. (1980): 6
-- first-order decay: 5
-- Vadas and White (2010): 5
-- Green & Ampt: 5
-- Penman-Monteith: 4
-- Beer-Lambert Law: 4
-- trapezoidal channel geometry: 4
-- Gapon convention: 3
-- Zhang et al. (carbon decomposition model): 3
+- solubility product equilibrium: 5
+- Zhang et al. (carbon decomposition model): 5
+- Priestley-Taylor: 5
+- Inverse Transform Sampling for Triangular Distribution: 4
+- Quadratic solution for solubility equilibrium: 4
+- Zhang et al. (Carbon and Nitrogen Cycling): 4
+- Arrhenius equation: 4
+- exponential rainfall distribution: 4
+- first-order kinetics: 4
+- Muskingum routing: 4
+- vfsmod: 4
+- Zhang et al. (CBN model): 3
 - Variable Storage routing: 3
-- Arrhenius equation: 3
-- Hargreaves: 3
-- MUSLE: 3
-- logistic growth function: 3
+- Variable Storage Routing: 3
+- none: 3
+- Reduced T-equilibrium approach: 3
+- Stefan and Preudhomme (1993): 3
+- Arrhenius-type temperature correction (Theta function): 3
+- SWAT manual equation 2.1.2: 3
+- SWAT solar radiation algorithm: 3
+- modified rational formula: 3
+- USGS urban wash-off model: 3
+- Dwyer et al.: 3
 - Manning: 3
+- Doell (2003): 3
+- HYPE Model Hydroelectric Power Reservoir release scheme: 3
+- Ikenberry wetland equations: 3
+- Dynamic SedNet Component Model: 3
 - Muskingum routing method: 3
 - empirical literature-based model for VFS efficiency: 3
-- QUAL2E semi-analytic solution: 3
+- VFSMOD: 3
+- Triangular distribution inverse transform sampling: 2
+- Lehmer random number generator (prime-modulus generator): 2
+- Quadratic solution for chemical equilibrium: 2
+- Solubility product equilibrium calculation: 2
 - USLE LS-factor equation: 2
-- Manning's hydraulic radius calculation: 2
-- trapezoidal hydraulic radius formula: 2
-- exponential rainfall distribution: 2
-- APEX (modified USLE C-factor calculation): 2
-- Drainmod tile equations 08/2006: 2
-- MUSLE-based deposition capacity: 2
-- first-order kinetics: 2
-- Muskingum routing: 2
-- partially based on sediment transport capacity concept: 2
-- SWRRB (Soil Water Redistribution Model): 2
-- Davies equation (a variation of the Debye-Hückel theory): 1
-- Extended Debye-Hückel equation: 1
-- Davies equation (modified form): 1
-- Triangular distribution inverse transform sampling: 1
-- Lehmer random number generator (prime-modulus generator): 1
-- Lehmer random number generator: 1
-- Quadratic solution for solubility product equilibrium: 1
-- Quadratic solution for solubility equilibrium: 1
-- solubility equilibrium quadratic solution: 1
-- Zhang model: 1
-- Zhang model (carbon turnover): 1
-- Zhang model (carbon decomposition/transformation): 1
-- geometry of a trapezoidal channel: 1
-- Manning's hydraulic radius calculation for a trapezoidal channel: 1
-- Variable Storage Routing: 1
-- Manning's hydraulic radius calculation for expanded channel geometry: 1
-- Stefan and Preudhomme (1993): 1
-- QUAL2E equation III-21: 1
-- QUAL2E equation III-3a: 1
-- QUAL2E equation III-1/III-2: 1
-- first-order decay integration: 1

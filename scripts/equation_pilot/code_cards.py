@@ -2,10 +2,13 @@
 against what the code actually does, not only against the (out of date) docs.
 
 Built from Tamandua's facts for one SWAT+ version, with no AI:
-  - every assignment whose right-hand side does arithmetic (*, /, **, exp, log, sqrt, trig), outside
-    routines that only read, write, print or allocate
-  - a card is anchored on a value that leaves the routine's own working: a module, argument or
+  - every assignment whose right-hand side does arithmetic (*, /, **, exp, log, sqrt, trig), or adds and
+    subtracts two or more values (water balances, increments), outside routines that only read, write, print,
+    allocate, or combine whole output records
+  - a "result" card is anchored on a value that leaves the routine's own working: a module, argument or
     derived-type value, or a local that no later statement in the routine uses
+  - a "step" card is a working value that a later statement uses (r2 = 25400/CN - 254 in sq_daycn): papers often
+    publish such a step as its own equation
   - it carries the earlier statements in the same routine that feed it, and that chain substituted into
     one expression which numeric.py can evaluate (Fortran names become Python names: `soil(j)%phys(ly)%bd`
     becomes `soil__phys__bd`; array indices are dropped)
@@ -58,6 +61,17 @@ def skip_routine(name: str) -> bool:
         if tok in SKIP_TOKENS or tok.startswith("read") or tok.endswith("output"):
             return True
     return False
+
+
+OPERATOR = re.compile(r"^(hruout|hydout)_|_(add|add1|add2|subtract|div|mult|ave|const|conv)$")
+
+
+def operator_routine(name: str) -> bool:
+    """Routines that only add, subtract, scale or average whole output records (ch_add, hruout_waterbal_mult,
+    hydout_div_const ...): bookkeeping between objects, not science. gwflow_* are real processes
+    (gwflow_canal_div is a canal diversion) and are kept."""
+    n = name.lower()
+    return bool(OPERATOR.search(n)) and not n.startswith("gwflow_")
 
 
 def split_assignment(raw: str) -> tuple[str, str] | None:
@@ -218,7 +232,16 @@ def load_docs_map() -> dict[str, list[dict]]:
     return by_routine
 
 
-def build(facts: dict, rhs: dict) -> tuple[list[dict], dict]:
+def adds_values(node: ast.AST | None) -> bool:
+    """A + or - that combines at least two different named values (not a counter such as n = n + 1)."""
+    if node is None:
+        return False
+    has_add = any(isinstance(n, ast.BinOp) and isinstance(n.op, (ast.Add, ast.Sub)) for n in ast.walk(node))
+    return has_add and len(names_in(node) - {"STRING"}) >= 2
+
+
+def build(facts: dict, rhs: dict, steps: bool = True, additive: bool = True,
+          skip_operators: bool = True) -> tuple[list[dict], dict]:
     F = Facts(facts)
     docs = load_docs_map()
 
@@ -236,6 +259,9 @@ def build(facts: dict, rhs: dict) -> tuple[list[dict], dict]:
             if skip_routine(proc):
                 counts["skipped_io_routines"] += 1
                 continue
+            if skip_operators and operator_routine(proc):
+                counts["skipped_operator_routines"] += 1
+                continue
             expr, calls = to_py(parts[1], F.functions)
             st = {"proc": proc, "line": a["line"], "var": var.lower(), "name": py_name(var.replace("%", "__")),
                   "raw": a["raw"], "target": parts[0], "expr": expr, "calls": calls,
@@ -249,20 +275,22 @@ def build(facts: dict, rhs: dict) -> tuple[list[dict], dict]:
         before = [st for ln, st in defs.get((proc, name), []) if ln < line]
         return (before[-1], len(before)) if before else (None, 0)
 
-    # Locals that a later statement of the same routine uses are working values, not card anchors.
-    used_later = set()
+    # Locals that a later statement of the same routine uses are working values: they get a "step" card of their
+    # own (a paper may publish the step alone, e.g. S = 1000/CN - 10), and are substituted into the result cards.
+    used_later = defaultdict(set)
     for var, entries in rhs["reads"].items():
         for e in entries:
             proc, line, kind = e.split(":")[:3]
             if kind in ("assignment", "copy"):
                 for ln, st in defs.get((proc.lower(), py_name(var.lower().replace("%", "__"))), []):
                     if ln < int(line):
-                        used_later.add((proc.lower(), ln))
+                        used_later[(proc.lower(), ln)].add(int(line))
 
     cards = []
     for (proc, line), st in sorted(stmts.items()):
         local = st["var"] in F.locals_of(proc) and "%" not in st["var"]
-        if local and (proc, line) in used_later:
+        step = local and (proc, line) in used_later
+        if step and not steps:
             continue
         chain, several, calls = set(), set(), set(st["calls"])
         # Only the routine's own working values are substituted. Module, argument and derived-type values stay
@@ -285,7 +313,11 @@ def build(facts: dict, rhs: dict) -> tuple[list[dict], dict]:
             return Sub().visit(node)
 
         full = expand(copy.deepcopy(st["ast"]), line, st["name"], 0) if st["ast"] is not None else None
-        if not (st["math"] or any(stmts[(proc, ln)]["math"] for ln in chain)):
+        if st["math"] or (not step and any(stmts[(proc, ln)]["math"] for ln in chain)):
+            trigger = "math"
+        elif additive and adds_values(st["ast"]):
+            trigger = "adding"            # water balances, increments: x = a + b - c, no * or /
+        else:
             continue
         expr = ast.unparse(full) if full is not None else None
         inputs = sorted(names_in(full)) if full is not None else []
@@ -294,6 +326,8 @@ def build(facts: dict, rhs: dict) -> tuple[list[dict], dict]:
                 if any(abs(int(x) - ln) <= 3 for ln in [line, *chain] for x in re.findall(r":(\d+)", m.get("source_lines") or ""))]
         cards.append({
             "card_id": f"{proc}:{line}", "routine": proc, "file": p.get("path"), "line": line,
+            "card_type": "step" if step else "result", "trigger": trigger,
+            "used_by_lines": sorted(used_later.get((proc, line), [])) if step else [],
             "target": st["target"], "target_info": F.describe(proc, st["name"]),
             "statement": st["raw"], "chain": [f"{ln}: {stmts[(proc, ln)]['raw']}" for ln in sorted(chain)],
             "expression": expr if expr is None or len(expr) <= MAX_CHARS else expr[:MAX_CHARS],
@@ -335,9 +369,14 @@ def write_outputs(cards: list[dict], counts: Counter, out: Path, label: str, pro
         f"# Code cards: SWAT+ {label}", "",
         f"Facts: {provenance}", "",
         "## Counts",
-        f"- Assignments in the code: {counts['assignments']} ({counts['skipped_io_routines']} in read/write/print/allocate routines, skipped)",
+        f"- Assignments in the code: {counts['assignments']} ({counts['skipped_io_routines']} in read/write/print/allocate routines, skipped; "
+        f"{counts['skipped_operator_routines']} in routines that only combine whole output records, skipped)",
         f"- Assignments doing arithmetic, in modelling routines: {counts['math_assignments_kept']} in {counts['routines_kept_with_math']} routines",
         f"- Cards: {len(cards)} in {len(routines)} routines",
+        f"- By type: " + ", ".join(f"{t} / {g}: {n}" for (t, g), n in
+                                   sorted(Counter((c['card_type'], c['trigger']) for c in cards).items())) +
+        " (result = a value that leaves the routine's working; step = a working value a later line uses; "
+        "math = *, /, ** or a function; adding = only + and - of two or more values)",
         f"- Cards whose whole chain became one expression that evaluates: {sum(c['evaluable'] for c in cards)}",
         f"- Cards that call a SWAT+ function (cannot be evaluated alone): {sum(bool(c['calls_functions']) for c in cards)}",
         f"- Cards with a name defined more than once earlier in the routine (branches; nearest one used): "
@@ -357,11 +396,16 @@ def main() -> None:
     ap.add_argument("--rhs", type=Path, default=TAMANDUA / "swatplus-rhs.json")
     ap.add_argument("--label", default="62.0.1")
     ap.add_argument("--out", type=Path, default=ROOT / "reports" / "code_cards")
+    ap.add_argument("--no-steps", action="store_true", help="no cards for working values a later line uses")
+    ap.add_argument("--no-adding", action="store_true", help="no cards for statements that only add and subtract")
+    ap.add_argument("--keep-operators", action="store_true",
+                    help="keep routines that only combine whole output records (ch_add, hruout_*_mult ...)")
     args = ap.parse_args()
 
     facts = json.loads(args.facts.read_text(encoding="utf-8"))
     rhs = json.loads(args.rhs.read_text(encoding="utf-8"))
-    cards, counts = build(facts, rhs)
+    cards, counts = build(facts, rhs, steps=not args.no_steps, additive=not args.no_adding,
+                          skip_operators=not args.keep_operators)
     provenance = {"facts": args.facts.name, "rhs_source_fingerprint": rhs.get("source_fingerprint"),
                   "rhs_parser_commit": rhs.get("parser_commit")}
     write_outputs(cards, counts, args.out, args.label, provenance)

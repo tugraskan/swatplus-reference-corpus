@@ -1,0 +1,19 @@
+[08:58:23] 3566 card vectors ready
+[08:58:23] 68353 clusters, 39364 model-relevant and readable; trying 30
+# Paper equations vs SWAT+ 62.0.1 code cards: trial
+
+30 equation clusters (12 found in the most papers, 18 random); 150 s.
+
+## Verdicts
+
+- not found in code: 20
+- part in code: 4
+- in code: numbers agree: 3
+- in code (judge only): 2
+- variant in code: 1
+
+## Each equation
+
+| group | papers | computes | paper LaTeX | verdict | card | judge's reason | numbers |
+|---|---|---|---|---|---|---|---|
+| top | 1034 | key water balance equation | $SW_t = SW_0 + \sum_{i=1}^t (R_{\text{day}} - Q_{\text{surf}} - E_a - w_{\text{seep}} - Q_{\text{lat}} - Q_{\text{gw}})$ | part in code | sq_greenampt:125 | computes surface runoff (Q_surf), which is one term of the paper's soil water balance equation | not_comparable |

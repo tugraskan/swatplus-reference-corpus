@@ -1,0 +1,21 @@
+[10:42:26] 6426 card vectors ready
+[10:42:27] 68353 clusters, 39364 model-relevant and readable; trying 30
+# Paper equations vs SWAT+ 62.0.1 code cards: trial2
+
+30 equation clusters (12 found in the most papers, 18 random); 186 s.
+
+## Verdicts
+
+- in code: numbers agree: 6
+- not a model equation: 6
+- missing from code: 6
+- variant in code: 4
+- part in code: 4
+- spread through the code: 3
+- in code (judge only): 1
+
+## Each equation
+
+| group | papers | computes | paper LaTeX | verdict | before | card | model eq.? | judge's reason | numbers |
+|---|---|---|---|---|---|---|---|---|---|
+| top | 1034 | key water balance equation | $SW_t = SW_0 + \sum_{i=1}^t (R_{\text{day}} - Q_{\text{surf}} - E_a - w_{\text{seep}} - Q_{\text{lat}} - Q_{\text{gw}})$ | spread through the code | part in code |  | yes | The soil water balance is realized through multiple separate calculations (infiltration, surface runoff, evapotranspiration, percolation, lateral and groundwater flow) across different routines rather |  |
