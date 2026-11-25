@@ -137,9 +137,10 @@ def field_table(text: str) -> list[dict] | None:
     parser = _Tables()
     parser.feed(text)
     for table in parser.tables + _pipe_tables(text):
-        if not table or table[0][0][0].strip().lower() != "field":
+        # Standardized docs tables bold their headings (`**Field**`).
+        header = [c[0].strip().strip("*").strip().lower() for c in table[0]] if table else []
+        if not header or header[0] != "field":
             continue
-        header = [c[0].strip().lower() for c in table[0]]
         rows = []
         for cells in table[1:]:
             if not cells or not _clean(cells[0][0]):

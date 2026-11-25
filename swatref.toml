@@ -81,3 +81,21 @@ url = "https://github.com/swat-model/swatplus/pull/252"
 model = "claude-opus-4-8"
 max_tokens = 8192
 concurrency = 4
+
+[sources.dev_aa4179fe]
+repository = "https://github.com/swat-model/swatplus"
+ref = "dev"
+commit = "aa4179fea9c9fbb9b00efc38e3d4def3b6a3f715"
+checkout = "external/swatplus-dev-aa4179fe"
+subdir = "src"
+label = "SWAT+ dev @ aa4179fea9c9"
+depth = 1
+
+[sources.main_6f515368]
+repository = "https://github.com/swat-model/swatplus"
+ref = "main"
+commit = "6f515368525e7d84089ae0f9d33f4c9115de5679"
+checkout = "external/swatplus-main-6f515368"
+subdir = "src"
+label = "SWAT+ main @ 6f515368525e"
+depth = 1
