@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 400" width="900" height="400" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222">
+  <defs>
+    <g id="sun">
+      <circle r="14" fill="#f2b233" stroke="#c98a0b" stroke-width="1.5"/>
+      <g stroke="#c98a0b" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="0" x2="24" y2="0"/><line x1="12.7" y1="12.7" x2="17" y2="17"/>
+        <line x1="0" y1="18" x2="0" y2="24"/><line x1="-12.7" y1="12.7" x2="-17" y2="17"/>
+        <line x1="-18" y1="0" x2="-24" y2="0"/><line x1="-12.7" y1="-12.7" x2="-17" y2="-17"/>
+        <line x1="0" y1="-18" x2="0" y2="-24"/><line x1="12.7" y1="-12.7" x2="17" y2="-17"/>
+      </g>
+    </g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="400" fill="#ffffff"/>
+  <line x1="410" y1="20" x2="410" y2="385" stroke="#ddd" stroke-width="1"/>
+
+  <!-- ===== Panel (a): zenith angle ===== -->
+  <text x="200" y="36" text-anchor="middle" font-size="14" font-weight="bold">(a) Zenith angle</text>
+
+  <path d="M30,330 Q200,290 370,330 L370,372 L30,372 Z" fill="#efece4"/>
+  <path d="M30,330 Q200,290 370,330" fill="none" stroke="#6b6b6b" stroke-width="2"/>
+
+  <line x1="50" y1="310" x2="345" y2="310" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="52" y="302" fill="#555">Horizon</text>
+
+  <line x1="200" y1="310" x2="200" y2="70" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="207" y="80" fill="#555">Vertical (zenith)</text>
+
+  <line x1="200" y1="310" x2="81.1" y2="168.3" stroke="#c98a0b" stroke-width="2"/>
+  <use xlink:href="#sun" href="#sun" transform="translate(71.4,156.8) rotate(22.5)"/>
+
+  <path d="M200,240 A70,70 0 0,0 155,256.4" fill="none" stroke="#222" stroke-width="1.5"/>
+  <text x="166" y="230" font-size="16" font-style="italic">θ<tspan dy="4" font-size="11">z</tspan></text>
+
+  <use xlink:href="#sun" href="#sun" transform="translate(318,310) scale(0.7)" opacity="0.85"/>
+  <text x="318" y="268" text-anchor="middle" fill="#555" font-size="12">Sun on the horizon:</text>
+  <text x="318" y="284" text-anchor="middle" fill="#555" font-size="12"><tspan font-style="italic">θ</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> = 90°</tspan></text>
+
+  <circle cx="200" cy="310" r="4.5" fill="#222"/>
+  <text x="200" y="352" text-anchor="middle">Observer</text>
+
+  <!-- ===== Panel (b): hour angle at sunrise and sunset ===== -->
+  <text x="590" y="36" text-anchor="middle" font-size="14" font-weight="bold">(b) Hour angle at sunrise and sunset</text>
+  <text x="590" y="54" text-anchor="middle" fill="#666" font-size="12">Looking down on the North Pole (example: 40° N, June solstice)</text>
+
+  <!-- day/night boundary -->
+  <line x1="548.2" y1="80" x2="548.2" y2="350" stroke="#888" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="548.2" y="72" text-anchor="middle" fill="#666" font-size="12">day/night boundary</text>
+
+  <!-- observer's path over one day -->
+  <path d="M548.2,322.1 A115,115 0 1,0 548.2,107.9" fill="none" stroke="#e0a020" stroke-width="7"/>
+  <path d="M548.2,107.9 A115,115 0 0,0 548.2,322.1" fill="none" stroke="#4a505b" stroke-width="7"/>
+  <text x="682" y="112" fill="#a8740a" font-weight="bold">Day</text>
+  <text x="466" y="219" text-anchor="end" fill="#4a505b" font-weight="bold">Night</text>
+
+  <!-- radii from the pole -->
+  <g stroke="#777" stroke-width="1.2">
+    <line x1="590" y1="215" x2="705" y2="215"/>
+    <line x1="590" y1="215" x2="548.2" y2="107.9"/>
+    <line x1="590" y1="215" x2="548.2" y2="322.1"/>
+  </g>
+  <circle cx="590" cy="215" r="3.5" fill="#222"/>
+  <text x="582" y="219" text-anchor="end" font-size="11" fill="#444">Pole</text>
+
+  <!-- ω_s angles -->
+  <path d="M628,215 A38,38 0 0,0 576.2,179.6" fill="none" stroke="#222" stroke-width="1.5"/>
+  <path d="M628,215 A38,38 0 0,1 576.2,250.4" fill="none" stroke="#222" stroke-width="1.5"/>
+  <text x="622" y="174" text-anchor="middle" font-size="15" font-style="italic">ω<tspan dy="4" font-size="10">s</tspan></text>
+  <text x="622" y="267" text-anchor="middle" font-size="15" font-style="italic">ω<tspan dy="4" font-size="10">s</tspan></text>
+
+  <!-- points on the path -->
+  <circle cx="705" cy="215" r="4.5" fill="#222"/>
+  <text x="713" y="210">Solar noon</text>
+  <text x="713" y="226" fill="#666" font-size="12">hour angle 0</text>
+
+  <circle cx="548.2" cy="107.9" r="4.5" fill="#222"/>
+  <text x="532" y="94" text-anchor="end">Sunset</text>
+  <text x="532" y="110" text-anchor="end" fill="#666" font-size="12">hour angle −<tspan font-style="italic">ω</tspan><tspan dy="3" font-size="9" font-style="italic">s</tspan></text>
+
+  <circle cx="548.2" cy="322.1" r="4.5" fill="#222"/>
+  <text x="532" y="338" text-anchor="end">Sunrise</text>
+  <text x="532" y="354" text-anchor="end" fill="#666" font-size="12">hour angle +<tspan font-style="italic">ω</tspan><tspan dy="3" font-size="9" font-style="italic">s</tspan></text>
+
+  <!-- sunlight -->
+  <g stroke="#c98a0b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="888" y1="150" x2="840" y2="150"/>
+    <line x1="888" y1="215" x2="840" y2="215"/>
+    <line x1="888" y1="280" x2="840" y2="280"/>
+  </g>
+  <text x="864" y="134" text-anchor="middle" fill="#a8740a">Sunlight</text>
+
+  <!-- rotation -->
+  <path d="M656,329.3 A132,132 0 0,0 709.6,270.8" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="684" y="356" fill="#444" font-size="12">Earth turns at <tspan font-style="italic">ω</tspan> = 15° per hour</text>
+
+  <!-- daylength -->
+  <text x="590" y="388" text-anchor="middle">Daylength: <tspan font-style="italic">T</tspan><tspan dy="4" font-size="9" font-style="italic">DL</tspan><tspan dy="-4"> = 2</tspan><tspan font-style="italic">ω</tspan><tspan dy="4" font-size="9" font-style="italic">s</tspan><tspan dy="-4"> / </tspan><tspan font-style="italic">ω</tspan><tspan> ≈ 2 × 111° / 15° per hour ≈ 14.8 h</tspan></text>
+</svg>

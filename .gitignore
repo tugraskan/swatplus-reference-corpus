@@ -18,3 +18,6 @@ __pycache__/
 .venv/
 .coverage
 htmlcov/
+.vscode/launch.json
+# swat-investigator run data (large fact indexes, locks)
+/.swat-investigator/

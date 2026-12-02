@@ -1,11 +1,11 @@
 <!-- fortran-ifx-index -->
-## Fortran ifx Debug
+## Fortran Debug (ifx / gfortran)
 
-This workspace has the **Fortran ifx Debug** extension installed. For
+This workspace has the **Fortran Debug (ifx / gfortran)** extension installed. For
 anything involving running or debugging the compiled model, use its MCP
-tools rather than editing `launch.json` or guessing symbol names -- it
-resolves Intel ifx-mangled Fortran symbols that a generic C++ debugger
-cannot.
+tools rather than editing `launch.json` or guessing symbol names. It selects
+compiler-appropriate behavior for Intel ifx and GNU Fortran instead of
+assuming one debugger's expression or symbol conventions apply to the other.
 
 | Tool | Use it to |
 |---|---|
@@ -17,6 +17,23 @@ cannot.
 | `debug_output` | Read what the program printed |
 | `debug_crash_report` | Name the failing subroutine when a runtime error terminates the process before the debugger traps it |
 | `stop_fortran_debug` | End the session |
+
+Recorded or automated investigations use the ownership-aware tools instead
+(contract `vsc-ifx-debug-owned-session/1`). They act only on the session and
+breakpoints the caller owns:
+
+| Tool | Use it to |
+|---|---|
+| `place_owned_fortran_breakpoint` / `remove_owned_fortran_breakpoint` | Add and remove only the breakpoint handle the caller owns |
+| `start_owned_fortran_debug` | Launch a named configuration and verify its resolved workspace/program/cwd |
+| `debug_owned_continue` / `debug_owned_step` | Resume or step only the expected session ID |
+| `debug_owned_evaluate` | Read an expression at the expected stop sequence; assignments are always refused |
+| `debug_session_state` | Recheck the active session and stop identity around observations |
+| `stop_owned_fortran_debug` | End only the expected session |
+
+A recorded investigation must not fall back to global breakpoint clearing,
+unscoped session controls, or mutation-enabled evaluation when the owned tools
+are unavailable.
 <!-- fortran-ifx-index -->
 
 ## SWAT+ code facts and the user-docs input tables

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "code-cards",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "C:/Users/taci.ugraskan/source/repos/tools/reference-corpus/reports/code_cards"],
+      "port": 8765
+    }
+  ]
+}
